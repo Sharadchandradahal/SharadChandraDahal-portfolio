@@ -24,8 +24,8 @@ dialog{border:0;background:#08131f;color:#fff;max-width:96vw;padding:12px}dialog
 footer{border-top:2px solid var(--ink);margin-top:56px;padding-block:18px;color:var(--soft)}[hidden]{display:none!important}
 @media(max-width:700px){.hero .w{grid-template-columns:1fr}}
 </style></head><body>
-<header><nav class="w" id="nav" aria-label="Main"></nav></header><main id="main"></main>
-<footer class="w">© Sharad Chandra Dahal &nbsp; <a href="#admin" id="adm">Admin login</a></footer>
+<header><div class="w" style="display:flex;gap:12px;align-items:center"><nav id="nav" aria-label="Main" style="flex:1;min-width:0"></nav><a class="btn" href="#admin" id="adm" style="white-space:nowrap;padding:4px 10px">Admin login</a></div></header><main id="main"></main>
+<footer class="w">© Sharad Chandra Dahal</footer>
 <dialog id="box"><img alt=""><p></p><form method="dialog" style="border:0;background:none;margin:0;padding:0"><button>Close</button></form></dialog>
 <script>
 const NAV={home:'Home',portfolio:'Portfolio',research:'Research',academic:'Academic',progress:'Work in progress',cv:'CV / Resumes',gallery:'Gallery',about:'About me',contact:'Contact'};

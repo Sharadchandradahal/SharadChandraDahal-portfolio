@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharad Chandra Dahal | Architecture Portfolio</title>
+<meta name="description" content="Portfolio of Sharad Chandra Dahal, architecture student at Far Western University with a diploma in automobile engineering.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#132f4a;--soft:#536a80;--line:#cbd8e2;--blue:#14456f;--red:#c0402f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d2d;--card:#142a40;--ink:#e8f0f6;--soft:#9fb4c6;--line:#2c465e;--red:#ff8d7c;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif}
+a{color:inherit}.w{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:2px solid var(--ink)}
+nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-block:12px}nav a,.sub a{text-decoration:none}
+nav a[aria-current]{font-weight:700;box-shadow:0 3px var(--red)}
+h1,h2{font-stretch:125%;font-weight:800;line-height:1.05;margin:36px 0 14px}h1{font-size:clamp(2.2rem,8vw,4.4rem);margin-top:0}h2{font-size:clamp(1.6rem,5vw,2.4rem)}
+.hero{background:var(--blue) linear-gradient(#ffffff17 1px,transparent 1px) 0 0/100% 24px;background-color:var(--blue);color:#fff;padding:44px 0}
+.hero .w{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}.hero svg{width:100%;fill:none;stroke:#fff;stroke-width:1.5}.hero .btn{background:#fff;color:#14456f;border-color:#fff;margin:0 8px 8px 0}
+p{white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);padding:14px;transition:transform .2s}article:hover{transform:translateY(-3px)}
+article h3{margin:8px 0}.pics{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}.pics button{padding:0;border:0;aspect-ratio:4/3;background:var(--bg)}.pics button:first-child{grid-column:1/-1}.pics img{width:100%;height:100%;object-fit:cover}
+button,.btn{font:inherit;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.sub{display:flex;flex-wrap:wrap;gap:8px}.sub a{border:1.5px solid var(--ink);padding:6px 12px}.sub a[aria-current]{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:10px;border:2px dashed var(--red);padding:14px;margin:20px 0;background:var(--card)}input,textarea,select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog{border:0;background:#08131f;color:#fff;max-width:96vw;padding:12px}dialog img{display:block;max-width:100%;max-height:80vh}dialog::backdrop{background:#000c}
+footer{border-top:2px solid var(--ink);margin-top:56px;padding-block:18px;color:var(--soft)}[hidden]{display:none!important}
+@media(max-width:700px){.hero .w{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav class="w" id="nav" aria-label="Main"></nav></header><main id="main"></main>
+<footer class="w">© Sharad Chandra Dahal &nbsp; <a href="#admin" id="adm">Admin login</a></footer>
+<dialog id="box"><img alt=""><p></p><form method="dialog" style="border:0;background:none;margin:0;padding:0"><button>Close</button></form></dialog>
+<script>
+const NAV={home:'Home',portfolio:'Portfolio',research:'Research',academic:'Academic',progress:'Work in progress',cv:'CV / Resumes',gallery:'Gallery',about:'About me',contact:'Contact'};
+const SUB={projects:'Academic projects',models:'Academic models',studio:'Design studio',survey:'Academic survey',notebook:'Academic notebook',drawing:'Architecture drawing'};
+const DEF={home:'Architecture student at Far Western University, with a diploma in automobile engineering.',about:'I am Sharad Chandra Dahal. I hold a diploma in automobile engineering and I am now studying for a Bachelor of Architecture at Far Western University, School of Engineering, Mahendranagar.\n\nI want to become a skilled, independent architect who contributes to society.',contact:'Email me or find me online.'};
+const LINKS=[['Email me','mailto:sharadchandradahal@gmail.com'],['LinkedIn','https://www.linkedin.com/in/sharadchandradahal'],['Instagram','https://www.instagram.com/sharadchandradahal2'],['YouTube','https://www.youtube.com/@sharaddahalvlogs'],['Facebook','https://www.facebook.com/sharadchandradahal1']];
+const ART='<svg viewBox="0 0 300 240" role="img" aria-label="Line drawing of a building with a wheel-shaped window"><path d="M20 210H280M50 210V95L150 35L250 95V210M50 95H250M70 210V120M100 210V120M200 210V120M230 210V120M130 210V165a20 20 0 0 1 40 0V210M30 35V210M24 35H36M24 210H36M50 225H250M50 219V231M250 219V231"/><circle cx="150" cy="120" r="22"/><circle cx="150" cy="120" r="6"/><path d="M150 98V142M128 120H172M134 104L166 136M166 104L134 136"/></svg>';
+let data={items:[],text:{}},token=sessionStorage.getItem('t'),editId=null,state='loading';
+const $=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(Boolean));return e};
+const url=f=>'/api/file/'+f.id;
+async function api(path,o={}){o.headers={...o.headers,...(token&&{authorization:'Bearer '+token})};
+ const r=await fetch('/api/'+path,o),d=await r.json().catch(()=>({error:'Server not reachable'}));
+ if(!r.ok||d.error){if(r.status===401&&path!=='login')logout();throw Error(d.error||'Request failed')}return d}
+function logout(){token=null;sessionStorage.removeItem('t');render()}
+async function save(next){await api('content',{method:'PUT',body:JSON.stringify(next)});data=next}
+const drop=f=>api('file/'+f.id,{method:'DELETE'}).catch(()=>{});
+async function shrink(f){if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<1.5e6)return f;
+ const b=await createImageBitmap(f),s=Math.min(1,2200/Math.max(b.width,b.height)),c=el('canvas',{width:b.width*s,height:b.height*s}),x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
+function run(btn,fn){return async e=>{e.preventDefault();btn.disabled=true;try{await fn()}catch(err){btn.disabled=false;alert(err.message)}}}
+
+function card(x){const pics=x.files.filter(f=>f.type.startsWith('image/'));
+ const a=el('article',{},pics.length&&el('div',{className:'pics'},...pics.map(f=>el('button',{ariaLabel:'View '+x.title,onclick:()=>{$('#box img').src=url(f);$('#box img').alt=x.title;$('#box p').textContent=x.title;$('#box').showModal()}},el('img',{src:url(f),alt:x.title,loading:'lazy'})))),
+  el('h3',{textContent:x.title}),el('p',{textContent:x.body}),...x.files.filter(f=>f.type==='application/pdf').map(f=>el('a',{className:'btn',href:url(f),target:'_blank',textContent:'Open PDF'})));
+ if(token){const del=el('button',{textContent:'Delete'});del.onclick=run(del,async()=>{if(!confirm('Delete "'+x.title+'"?')){del.disabled=false;return}await save({...data,items:data.items.filter(i=>i.id!==x.id)});x.files.forEach(drop);render()});
+  a.append(el('p',{},el('button',{textContent:'Edit',onclick:()=>{editId=x.id;render();$('main form').scrollIntoView({block:'center'})}}),' ',del))}
+ return a}
+
+function entryForm(p){const old=data.items.find(i=>i.id===editId&&i.page===p);
+ const t=el('input',{required:true,placeholder:p==='gallery'?'Topic of the picture':'Title',value:old?.title||''}),b=el('textarea',{rows:4,placeholder:'Description',value:old?.body||''});
+ const s=el('select',{hidden:p!=='notebook',ariaLabel:'Semester'});for(let i=1;i<=10;i++)s.add(new Option('Semester '+i,i));s.value=old?.sem||1;
+ const f=el('input',{type:'file',multiple:true,accept:'image/jpeg,image/png,image/webp,image/gif,application/pdf'});
+ const keep=(old?.files||[]).map((file,n)=>{const c=el('input',{type:'checkbox',checked:true,style:'width:auto'});return{file,c,row:el('label',{},c,' Keep file '+(n+1))}});
+ const go=el('button',{textContent:old?'Save changes':'Add entry'});
+ const fm=el('form',{},el('strong',{textContent:old?'Edit entry':'New entry'}),t,s,b,...keep.map(k=>k.row),f,go,old&&el('button',{type:'button',textContent:'Cancel',onclick:()=>{editId=null;render()}}));
+ fm.onsubmit=run(go,async()=>{go.textContent='Saving…';const added=[];
+  for(const file of f.files){const body=await shrink(file);added.push(await api('file',{method:'POST',headers:{'content-type':body.type},body}))}
+  const x={id:old?.id||crypto.randomUUID(),page:p,title:t.value,body:b.value,sem:+s.value,files:[...keep.filter(k=>k.c.checked).map(k=>k.file),...added]};
+  await save({...data,items:old?data.items.map(i=>i.id===x.id?x:i):[x,...data.items]});
+  keep.filter(k=>!k.c.checked).forEach(k=>drop(k.file));editId=null;render()});
+ return fm}
+function textForm(p){const b=el('textarea',{rows:6,value:data.text[p]??DEF[p]}),go=el('button',{textContent:'Save text'});const fm=el('form',{},b,go);
+ fm.onsubmit=run(go,async()=>{await save({...data,text:{...data.text,[p]:b.value}});render()});return fm}
+function loginForm(){const i=el('input',{type:'password',placeholder:'Admin password',required:true,autocomplete:'current-password'}),go=el('button',{textContent:'Log in'});const fm=el('form',{},i,go);
+ fm.onsubmit=run(go,async()=>{token=(await api('login',{method:'POST',body:JSON.stringify({password:i.value})})).token;sessionStorage.setItem('t',token);location.hash='home'});return fm}
+
+function render(){let p=location.hash.slice(1)||'home';if(!NAV[p]&&!SUB[p]&&p!=='admin')p='home';
+ const top=SUB[p]?'academic':p,m=el('div',{className:'w'}),text=()=>el('p',{textContent:data.text[p]??DEF[p]});
+ $('#nav').replaceChildren(...Object.entries(NAV).map(([k,v])=>el('a',{href:'#'+k,textContent:v,ariaCurrent:k===top?'page':null})));
+ $('#adm').textContent=token?'Log out':'Admin login';
+ if(p==='home'){const art=el('div',{innerHTML:ART});
+  $('#main').replaceChildren(el('section',{className:'hero'},el('div',{className:'w'},el('div',{},el('h1',{textContent:'Sharad Chandra Dahal'}),text(),el('a',{className:'btn',href:'#portfolio',textContent:'View portfolio'}),el('a',{className:'btn',href:'#contact',textContent:'Contact me'})),art)),m);
+  if(token)m.append(textForm(p));
+  const latest=data.items.slice(0,3);if(latest.length)m.append(el('h2',{textContent:'Latest work'}),el('div',{className:'grid'},...latest.map(card)));return}
+ $('#main').replaceChildren(m);
+ if(p==='admin'){m.append(el('h2',{textContent:'Admin'}),token?el('p',{textContent:'You are logged in. Open any section to add, edit or delete.'}):loginForm());return}
+ m.append(el('h2',{textContent:SUB[p]||NAV[p]}));
+ if(top==='academic')m.append(el('div',{className:'sub'},...Object.entries(SUB).map(([k,v])=>el('a',{href:'#'+k,textContent:v,ariaCurrent:k===p?'page':null}))));
+ if(p==='academic')return;
+ if(p==='about'||p==='contact'){m.append(text());if(p==='contact')m.append(el('div',{className:'sub'},...LINKS.map(([n,u])=>el('a',{href:u,textContent:n,target:u[0]==='m'?'_self':'_blank',rel:'noopener'}))));if(token)m.append(textForm(p));return}
+ if(token)m.append(entryForm(p));
+ const list=data.items.filter(i=>i.page===p),grid=l=>el('div',{className:'grid'},...l.map(card));
+ if(!list.length)m.append(el('p',{textContent:{loading:'Loading…',error:'Entries could not load. Please reload the page.',ok:'Nothing here yet.'}[state]}));
+ else if(p==='notebook')[...new Set(list.map(i=>i.sem))].sort((a,b)=>a-b).forEach(s=>m.append(el('h3',{textContent:'Semester '+s}),grid(list.filter(i=>i.sem===s))));
+ else m.append(grid(list))}
+$('#adm').onclick=e=>{if(token){e.preventDefault();logout()}};
+addEventListener('hashchange',()=>{editId=null;render();scrollTo(0,0)});
+render();api('content').then(d=>{data=d;state='ok'}).catch(()=>{state='error'}).finally(render);
+</script></body></html>
